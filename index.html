@@ -131,7 +131,7 @@ body{padding-bottom:76px}
 <p class="aviso">No captures CURP, INE, datos bancarios ni datos médicos de clientes. Valida coberturas, primas y condiciones con la aseguradora. Tus datos se respaldan automáticamente en tu cuenta; también puedes descargar un respaldo cada semana.</p>
 <p class="sync" id="syncEstado" aria-live="polite"></p>
 <nav id="nav"></nav><main id="m"></main>
-<footer>Creado por AppIA - 2026 © Todos los derechos reservados.<br><button type="button" data-legal="privacidad">Aviso de Privacidad</button> <button type="button" data-legal="terminos">Términos</button> <a class="btn" target="_blank" rel="noopener" href="https://wa.me/529995379406?text=Hola%2C%20necesito%20soporte%20con%20SegurIA">Soporte</a></footer>
+<footer>Creado por AppIA - 2026 © Todos los derechos reservados.<br><button type="button" data-legal="privacidad">Aviso de Privacidad</button> <button type="button" data-legal="terminos">Términos</button> <a class="btn" target="_blank" rel="noopener" href="https://wa.me/529901038894?text=Hola%2C%20necesito%20soporte%20con%20SegurIA">Soporte</a></footer>
 <button id="asisBtn" type="button" hidden aria-haspopup="dialog" aria-label="Abrir asistente SegurIA. Puedes arrastrar el robotito de izquierda a derecha." title="Asistente SegurIA"></button>
 <dialog id="dlgAsis" aria-label="Asistente SegurIA"></dialog>
 <dialog id="dlgLegal" class="legal" aria-label="Información legal"></dialog>
@@ -709,7 +709,7 @@ function notifCard(){
  el('p',{className:'mini',textContent:'Sin servidor: los avisos se programan al abrir SegurIA; si pasa mucho tiempo cerrada, llegan al volver a abrirla antes de tu cita. En iPhone necesitas SegurIA en tu pantalla de inicio (iOS 16.4 o más nuevo). Para avisos garantizados con la app cerrada, pasa tus citas al calendario del teléfono desde Agenda.'}),
  el('div',{className:'acts'},probar,btn('Agregar a mi inicio',instalar)))}
 
-const SOPORTE='https://wa.me/529995379406?text='+encodeURIComponent('Hola, necesito soporte con SegurIA');
+const SOPORTE='https://wa.me/529901038894?text='+encodeURIComponent('Hola, necesito soporte con SegurIA');
 function errorEs(err){const m=(err?.message||'').toLowerCase();if(m.includes('invalid login'))return'Correo o contraseña incorrectos.';if(m.includes('already registered')||m.includes('already exists'))return'Ese correo ya tiene cuenta. Entra con tu contraseña.';if(m.includes('password'))return'La contraseña debe tener al menos 6 caracteres.';if(m.includes('email'))return'Escribe un correo válido.';if(m.includes('rate limit'))return'Demasiados intentos. Espera unos minutos.';return'No se pudo completar. Revisa tu conexión e inténtalo otra vez.'}
 function abrirLegal(tipo){const d=$('#dlgLegal');const priv=tipo==='privacidad';
 d.innerHTML=(priv?`<h3>Aviso de Privacidad de SegurIA</h3>
@@ -732,7 +732,7 @@ d.innerHTML=(priv?`<h3>Aviso de Privacidad de SegurIA</h3>
 <h4>Tu contenido</h4><p>La información de tu cartera es tuya. Eres responsable de mantener segura tu contraseña y de no compartir tu cuenta.</p>
 <h4>Propiedad intelectual</h4><p>SegurIA, su nombre, su logo, su diseño y sus plantillas son de AppIA. Tu suscripción te da derecho a usar la app mientras tu acceso esté vigente; no te transfiere la cotización de la app ni de sus contenidos.</p>
 <h4>Cambios</h4><p>Si estos términos cambian, lo publicaremos aquí mismo en SegurIA. Los precios vigentes son los publicados en la app al momento de tu pago.</p>
-<h4>Ley aplicable y contacto</h4><p>Estos términos se rigen por las leyes de los Estados Unidos Mexicanos. Dudas sobre tu cuenta, tu pago o estos términos: con el botón Soporte de aquí abajo.</p>`)
+<h4>Ley aplicable y contacto</h4><p>Estos términos se rigen por las leyes de los Estados Unidos Mexicanos. Dudas sobre tu cuenta, tu pago o estos términos: por WhatsApp de soporte al +52 990 103 8894 o con el botón Soporte de aquí abajo.</p>`)
 +`<div class="acts"><a class="btn" target="_blank" rel="noopener" href="${SOPORTE}">Soporte</a><button type="button" class="pri" onclick="document.getElementById('dlgLegal').close()">Cerrar</button></div>`;
 d.showModal()}
 document.querySelectorAll('[data-legal]').forEach(b=>b.addEventListener('click',()=>abrirLegal(b.dataset.legal)));
