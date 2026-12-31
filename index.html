@@ -20,7 +20,7 @@
 #dlgColores.cerrar{margin-top:16px;width:100%}
 #salirBtn,#diaNocheBtn{margin-left:0}
 #dlgInstalar,#dlgNotif{width:min(430px,94vw);text-align:center;padding:28px 24px;background:linear-gradient(160deg,var(--card),var(--soft));border:2px solid var(--softline)}
-#dlgInstalar.instLogo,#dlgNotif.instLogo{width:104px;height:104px;object-fit:contain;background:#F7F4D5;border-radius:26px;padding:10px;box-shadow:0 12px 28px var(--shadow)}
+#dlgInstalar .instLogo,#dlgNotif .instLogo{width:104px;height:104px;object-fit:contain;background:#F7F4D5;border-radius:26px;padding:10px;box-shadow:0 12px 28px var(--shadow)}
 #dlgInstalar h3,#dlgNotif h3{font-size:25px;margin:14px 0 6px}
 #dlgInstalar p,#dlgNotif p{color:var(--mut);margin:0 auto 14px;max-width:340px}
 #dlgInstalar.instPasos{text-align:left;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px 14px 36px;margin:14px 0;color:var(--ink)}
@@ -48,7 +48,7 @@
 *{box-sizing:border-box}
 body{margin:0;font:15px/1.55 Manrope,system-ui,-apple-system,sans-serif;background:linear-gradient(180deg,var(--bg1),var(--bg2) 340px);background-color:var(--bg2);color:var(--ink);-webkit-text-size-adjust:100%}
 header{display:flex;align-items:center;gap:12px;padding:calc(18px + env(safe-area-inset-top,0px)) 20px 18px;background:linear-gradient(135deg,var(--head1),var(--head2));color:var(--headink);font-family:Fraunces,Georgia,serif;font-size:26px;font-weight:700;letter-spacing:.2px;border-bottom:4px solid var(--ac)}
-header.titulo{display:flex;align-items:center;gap:10px}header.logo{width:42px;height:42px;object-fit:contain;flex:none}.heroLogo{width:min(220px,55vw);height:auto}:root[data-tema=bosque].heroLogo{background:#F7F4D5;border-radius:24px;padding:14px}
+header .titulo{display:flex;align-items:center;gap:10px}header .logo{width:42px;height:42px;object-fit:contain;flex:none}.heroLogo{width:min(220px,55vw);height:auto}:root[data-tema=bosque] .heroLogo{background:#F7F4D5;border-radius:24px;padding:14px}
 .aviso{margin:14px 16px 0;padding:11px 14px;background:var(--soft);border:1px solid var(--softline);border-radius:14px;font-size:13px;color:var(--softink)}
 nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(102px,1fr));gap:9px;padding:16px;max-width:920px;margin:auto}
 nav button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:13px 6px;border-radius:18px;background:var(--card);border:1px solid var(--line);box-shadow:0 4px 14px var(--shadow);font-size:13px;font-weight:700;color:var(--ink);white-space:normal}
@@ -127,7 +127,7 @@ footer a{color:var(--link);font-weight:800}
 body{padding-bottom:76px}
 @media(max-width:560px){nav{grid-template-columns:repeat(3,1fr)}header{font-size:22px;gap:8px;padding-left:14px;padding-right:14px}#coloresBtn,#salirBtn,#diaNocheBtn{padding:6px 10px;font-size:12.5px}}
 </style></head><body>
-<header><span class="titulo"><img class="logo" src="logo-seguria.png?v=3" alt="">SegurIA</span><button id="coloresBtn" type="button">Tema</button><button id="diaNocheBtn" type="button" aria-label="Cambiar a modo noche" aria-pressed="false" title="Día / Noche">Noche</button><button id="salirBtn" type="button" hidden>Cerrar sesión</button></header>
+<header><span class="titulo"><img class="logo" src="logo-seguria.png?v=4" alt="">SegurIA</span><button id="coloresBtn" type="button">Tema</button><button id="diaNocheBtn" type="button" aria-label="Cambiar a modo noche" aria-pressed="false" title="Día / Noche">Noche</button><button id="salirBtn" type="button" hidden>Cerrar sesión</button></header>
 <p class="aviso">No captures CURP, INE, datos bancarios ni datos médicos de clientes. Valida coberturas, primas y condiciones con la aseguradora. Tus datos se respaldan automáticamente en tu cuenta; también puedes descargar un respaldo cada semana.</p>
 <p class="sync" id="syncEstado" aria-live="polite"></p>
 <nav id="nav"></nav><main id="m"></main>
@@ -137,14 +137,14 @@ body{padding-bottom:76px}
 <dialog id="dlgLegal" class="legal" aria-label="Información legal"></dialog>
 <dialog id="d"></dialog>
 <dialog id="dlgInstalar" aria-labelledby="instTitulo">
-<img class="instLogo" src="logo-seguria.png?v=3" alt="Logo de SegurIA">
+<img class="instLogo" src="logo-seguria.png?v=4" alt="Logo de SegurIA">
 <h3 id="instTitulo">Lleva SegurIA contigo</h3>
 <p>Agrega SegurIA a tu pantalla de inicio y entra directo desde tu teléfono, como una app.</p>
 <ol class="instPasos" id="instPasos" hidden></ol>
 <div class="acts"><button type="button" class="pri" id="instAgregar">Agregar a mi inicio</button><button type="button" id="instAhoraNo">Ahora no</button></div>
 </dialog>
 <dialog id="dlgNotif" aria-labelledby="notifTitulo">
-<img class="instLogo" src="logo-seguria.png?v=3" alt="Logo de SegurIA">
+<img class="instLogo" src="logo-seguria.png?v=4" alt="Logo de SegurIA">
 <h3 id="notifTitulo">Activa tus recordatorios</h3>
 <p id="notifTexto">SegurIA te avisa de tus visitas, pendientes, cumpleaños y cobranza, y de tu comisión 1 día antes y el día del cobro.</p>
 <div class="acts"><button type="button" class="pri" id="notifActivar">Activar notificaciones</button><button type="button" id="notifAhoraNo">Ahora no</button></div>
@@ -804,7 +804,7 @@ zona.replaceChildren(...botones)},'pri');
 codigo.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();canjear.click()}});
 return el('div',{className:'card trial'},el('b',{textContent:'Código de regalo · 10% de descuento'}),el('p',{textContent:'¿Tienes un código de regalo? Canjéalo y paga $107.10 MXN al mes (precio normal $119).'}),el('label',{},'Código de regalo',codigo),el('div',{className:'acts'},canjear),msg,zona)}
 function activacionView(){const vencida=activada&&venceEn&&venceEn<day();const msg=el('p',{className:'msg',role:'status'});
-return [el('div',{className:'card auth'},el('img',{className:'heroLogo',src:'logo-seguria.png?v=3',alt:'SegurIA'}),
+return [el('div',{className:'card auth'},el('img',{className:'heroLogo',src:'logo-seguria.png?v=4',alt:'SegurIA'}),
 el('h3',{textContent:vencida?(esPrueba()?'Tu prueba gratuita terminó':'Tu acceso a SegurIA venció'):'Activa tu SegurIA'}),
 el('p',{textContent:vencida?((esPrueba()?'Tu prueba terminó el':'Venció el')+venceEn+'. '+(esPrueba()?'Paga tu plan':'Renueva')+' para seguir con tu cartera: $119 MXN al mes.'):('SegurIA cuesta $119 MXN al mes.')}),
 el('p',{textContent:'Paga con el mismo correo de tu cuenta y tu acceso se activa solo. Solo si pagaste con otro correo, avísanos a soporte.'}),
@@ -845,7 +845,7 @@ const ARTE={contactos:`<svg class='arte' viewBox='0 0 320 190' role='img' aria-h
 function landing(){const mod=[['contactos','Contactos','Prospectos y asegurados, con WhatsApp y cumpleaños.'],['propiedades','Cotizaciones','Ramo, aseguradora, prima y comisión.'],['visitas','Citas y siniestros','Agenda y seguimiento de cada caso.'],['rentas','Pólizas y cobranza','Vigencias, primas del mes y renovaciones.'],['agenda','Agenda','Tu mes completo, con recordatorios.'],['pendientes','Pendientes y gastos','Tu siguiente paso, sin perder nada.'],['respaldo','Respaldo en la nube','Tu cartera guardada en tu cuenta.'],['plantillas','6 agentes, 48 plantillas','Prospección, asesoría, cierre, renovación, siniestros y contenido.']];
 const faq=[['¿Para quién es SegurIA?','Para agentes de seguros que quieren su cartera en orden, sin hojas sueltas.'],['¿Cuánto cuesta?','Al registrarte eliges: 7 días gratis, sin tarjeta, o pagar desde el inicio $119 MXN al mes.'],['¿Cómo uso mi código de regalo?','En la sección Precio escribe tu código y toca Canjear código. Si es válido, aparece la tarjeta con 10% de descuento: $107.10 MXN al mes. Paga con el mismo correo de tu cuenta y tu acceso se activa solo.'],['¿Cómo se activa?','Al crear tu cuenta eliges 7 días gratis o pagar ahora. Si pagas, hazlo con el mismo correo de tu cuenta y tu acceso se activará solo. Si pagas con otro correo, avísanos a Soporte.'],['¿Mis datos están seguros?','Cada cuenta ve solo su cartera, con respaldo automático en la nube. No captures CURP, INE ni datos bancarios.'],['¿Puedo descargar mi información?','Sí, cuando quieras desde tu Perfil, en JSON o CSV. No nos quedamos con tu información: es tuya.']];
 return [el('section',{className:'landing'},
-el('div',{className:'hero'},el('img',{className:'heroLogo',src:'logo-seguria.png?v=3',alt:'SegurIA'}),el('div',{className:'eyebrow',textContent:'Hecha para mujeres agentes de seguros'}),el('h1',{textContent:'Tu cartera de seguros, en orden.'}),el('p',{textContent:'Contactos, cotizaciones, citas, siniestros, pólizas, cobranza y agenda en un solo lugar, pensado para ti.'}),el('p',{},el('b',{textContent:'Al registrarte eliges: 7 días gratis o pagar tu plan.'})),
+el('div',{className:'hero'},el('img',{className:'heroLogo',src:'logo-seguria.png?v=4',alt:'SegurIA'}),el('div',{className:'eyebrow',textContent:'Hecha para mujeres agentes de seguros'}),el('h1',{textContent:'Tu cartera de seguros, en orden.'}),el('p',{textContent:'Contactos, cotizaciones, citas, siniestros, pólizas, cobranza y agenda en un solo lugar, pensado para ti.'}),el('p',{},el('b',{textContent:'Al registrarte eliges: 7 días gratis o pagar tu plan.'})),
 el('div',{className:'acts',style:'justify-content:center'},btn('Crear mi cuenta',()=>{authMode='signup';render();document.querySelector('.auth')?.scrollIntoView({behavior:'smooth'})},'pri'),btn('Ya tengo cuenta',()=>{authMode='login';render();document.querySelector('.auth')?.scrollIntoView({behavior:'smooth'})}),btn('Agregar a mi inicio',instalar))),
 el('h3',{textContent:'Todo tu trabajo, en un solo lugar'}),el('div',{className:'grid'},...mod.map(([k,t,d])=>el('div',{className:'card feat'},el('div',{innerHTML:ARTE[k]}),el('div',{className:'txt'},el('b',{textContent:t}),el('p',{textContent:d}))))),
 el('h3',{textContent:'Precio'}),el('div',{className:'card trial'},el('b',{textContent:'Al registrarte, tú eliges'}),el('p',{textContent:'7 días gratis, sin tarjeta, o paga tu plan desde el inicio. SegurIA completa desde el primer día.'})),el('div',{className:'grid'},
