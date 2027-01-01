@@ -136,18 +136,19 @@ body{padding-bottom:76px}
 #appiaFestividad .af-icono{font-size:38px;line-height:1;display:block;margin-bottom:6px;filter:drop-shadow(0 3px 6px rgba(0,0,0,.25))}
 #appiaFestividad .af-titulo{font-size:clamp(24px,6vw,34px);font-weight:700;line-height:1.12;margin:0}
 #appiaFestividad .af-texto{font-family:system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.45;margin:7px auto 0;max-width:520px}
-#appiaFestividad .af-cerrar{position:absolute;top:10px;right:10px;width:38px;height:38px;border:1px solid rgba(255,255,255,.65);border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+#appiaFestividad .af-cerrar{position:absolute;z-index:4;top:10px;right:10px;width:38px;height:38px;border:1px solid rgba(255,255,255,.65);border-radius:999px;background:rgba(255,255,255,.18);color:#fff;font-size:22px;line-height:1;cursor:pointer}
 #appiaFestividad.af-valentin{background:linear-gradient(135deg,#7a1038,#c2185b 55%,#e56b9f)}
 #appiaFestividad.af-navidad{background:linear-gradient(135deg,#123524,#1d6b45 55%,#8a6d1f)}
 #appiaFestividad.af-ano{background:linear-gradient(135deg,#2b0714,#5a1026 52%,#b8860b)}
-#appiaFestividad.af-con-tarjeta{padding:14px 14px 18px}
+#appiaFestividad.af-con-tarjeta{padding:14px 14px 18px;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none}
+#appiaFestividad .af-toca{position:relative;z-index:2;display:block;margin-top:8px;font-family:system-ui,-apple-system,sans-serif;font-size:13px;font-weight:700;letter-spacing:.02em;opacity:.92}
 #appiaFestividad.af-con-tarjeta .af-titulo{display:none}
-#appiaFestividad .af-tarjeta-img{position:relative;z-index:1;display:block;width:min(100%,430px);max-height:min(68vh,560px);object-fit:contain;margin:0 auto;border-radius:18px}
+#appiaFestividad .af-tarjeta-img{position:relative;z-index:1;display:block;width:min(100%,430px);max-height:min(68vh,560px);object-fit:contain;margin:0 auto;border-radius:18px;-webkit-user-drag:none}
 #appiaFestividad.af-con-tarjeta .af-texto{position:relative;z-index:2;margin-top:12px}
 #appiaFestividad .af-fuegos{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
-#appiaFestividad .af-fuegos i{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 14px var(--c);opacity:0;animation:afFuego 1.9s ease-out var(--d) 3 both}
+#appiaFestividad .af-fuegos i{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 14px var(--c);opacity:0;animation:afFuego 1.9s ease-out var(--d) both;will-change:transform,opacity}
 @keyframes afFuego{0%{transform:translate(-50%,-50%) scale(.35);opacity:0}12%{opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1);opacity:0}}
-@media (prefers-reduced-motion:reduce){#appiaFestividad .af-fuegos{display:none}#appiaFestividad .af-fuegos i{animation:none}}
+@media (prefers-reduced-motion:reduce){#appiaFestividad .af-fuegos,#appiaFestividad .af-toca{display:none}#appiaFestividad .af-fuegos i{animation:none}#appiaFestividad.af-con-tarjeta{cursor:default}}
 </style>
 <script>
 (function(){
@@ -180,19 +181,37 @@ body{padding-bottom:76px}
       var fuegos=caja.querySelector(".af-fuegos");
       var reducido=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if(fuegos&&!reducido){
-        var centros=[[22,28],[50,18],[78,30]],colores=["#ffd166","#ff8fab","#a7e8bd","#fff3b0","#f4a261"];
-        for(var b=0;b<centros.length;b++)for(var i=0;i<22;i++){
-          var chispa=document.createElement("i"),ang=(Math.PI*2*i/22)+(b*.35),dist=58+((i*37+b*19)%86);
-          chispa.style.left=centros[b][0]+"%";chispa.style.top=centros[b][1]+"%";
-          chispa.style.setProperty("--x",Math.round(Math.cos(ang)*dist)+"px");
-          chispa.style.setProperty("--y",Math.round(Math.sin(ang)*dist)+"px");
-          chispa.style.setProperty("--c",colores[(i+b)%colores.length]);
-          chispa.style.setProperty("--d",(b*.55+(i%5)*.035)+"s");
-          fuegos.appendChild(chispa);
-        }
+        var colores=["#ffd166","#ff8fab","#a7e8bd","#fff3b0","#f4a261","#9be7ff"],rafaga=0;
+        var explotar=function(x,y,espera){
+          rafaga++;
+          for(var i=0;i<26;i++){
+            var chispa=document.createElement("i"),ang=(Math.PI*2*i/26)+(rafaga*.37),dist=52+((i*37+rafaga*19)%96);
+            chispa.style.left=x+"px";chispa.style.top=y+"px";
+            chispa.style.setProperty("--x",Math.round(Math.cos(ang)*dist)+"px");
+            chispa.style.setProperty("--y",Math.round(Math.sin(ang)*dist+34)+"px");
+            chispa.style.setProperty("--c",colores[(i+rafaga)%colores.length]);
+            chispa.style.setProperty("--d",((espera||0)+(i%5)*.025)+"s");
+            chispa.addEventListener("animationend",function(){this.remove();});
+            fuegos.appendChild(chispa);
+          }
+          while(fuegos.children.length>234)fuegos.firstElementChild.remove();
+        };
+        var pista=document.createElement("span");pista.className="af-toca";pista.textContent="Toca la tarjeta y haz explotar los fuegos";caja.appendChild(pista);
+        caja.addEventListener("pointerdown",function(ev){
+          if(ev.target.closest&&ev.target.closest(".af-cerrar"))return;
+          var r=caja.getBoundingClientRect();
+          explotar(ev.clientX-r.left,ev.clientY-r.top,0);
+        });
+        requestAnimationFrame(function(){
+          var r=caja.getBoundingClientRect();
+          explotar(r.width*.22,r.height*.28,0);
+          explotar(r.width*.5,r.height*.18,.45);
+          explotar(r.width*.78,r.height*.3,.9);
+        });
       }
     }
-    caja.querySelector(".af-cerrar").addEventListener("click",function(){
+    caja.querySelector(".af-cerrar").addEventListener("pointerdown",function(ev){ev.stopPropagation();});
+    caja.querySelector(".af-cerrar").addEventListener("click",function(ev){ev.stopPropagation();
       try{localStorage.setItem(clave,"1");}catch(e){}
       caja.remove();
     });
