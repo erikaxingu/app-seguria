@@ -140,6 +140,14 @@ body{padding-bottom:76px}
 #appiaFestividad.af-valentin{background:linear-gradient(135deg,#7a1038,#c2185b 55%,#e56b9f)}
 #appiaFestividad.af-navidad{background:linear-gradient(135deg,#123524,#1d6b45 55%,#8a6d1f)}
 #appiaFestividad.af-ano{background:linear-gradient(135deg,#2b0714,#5a1026 52%,#b8860b)}
+#appiaFestividad.af-con-tarjeta{padding:14px 14px 18px}
+#appiaFestividad.af-con-tarjeta .af-titulo{display:none}
+#appiaFestividad .af-tarjeta-img{position:relative;z-index:1;display:block;width:min(100%,430px);max-height:min(68vh,560px);object-fit:contain;margin:0 auto;border-radius:18px}
+#appiaFestividad.af-con-tarjeta .af-texto{position:relative;z-index:2;margin-top:12px}
+#appiaFestividad .af-fuegos{position:absolute;inset:0;z-index:3;pointer-events:none;overflow:hidden}
+#appiaFestividad .af-fuegos i{position:absolute;width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 14px var(--c);opacity:0;animation:afFuego 1.9s ease-out var(--d) 3 both}
+@keyframes afFuego{0%{transform:translate(-50%,-50%) scale(.35);opacity:0}12%{opacity:1}100%{transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) scale(1);opacity:0}}
+@media (prefers-reduced-motion:reduce){#appiaFestividad .af-fuegos{display:none}#appiaFestividad .af-fuegos i{animation:none}}
 </style>
 <script>
 (function(){
@@ -153,18 +161,37 @@ body{padding-bottom:76px}
     "12-24":{id:"nochebuena",clase:"af-navidad",icono:'<svg class="ico-fino" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 15.8 8h-2.4L17.5 13h-2.9L18.8 18H5.2l4.2-5H6.5L10.6 8H8.2Z"/><path d="M12 18v3.2M9.5 21.2h5"/><circle cx="10" cy="11" r=".7"/><circle cx="14" cy="15" r=".7"/><circle cx="11.5" cy="15.8" r=".7"/></svg>',titulo:"¡Feliz Nochebuena!",texto:"Que esta Navidad te abrace con paz, amor y momentos que se queden para siempre. Con cariño, "+app+"."},
     "12-25":{id:"navidad",clase:"af-navidad",icono:'<svg class="ico-fino" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 15.8 8h-2.4L17.5 13h-2.9L18.8 18H5.2l4.2-5H6.5L10.6 8H8.2Z"/><path d="M12 18v3.2M9.5 21.2h5"/><circle cx="10" cy="11" r=".7"/><circle cx="14" cy="15" r=".7"/><circle cx="11.5" cy="15.8" r=".7"/></svg>',titulo:"¡Feliz Navidad!",texto:"Que hoy sobren la calma, la risa y el amor en tu mesa. "+app+" te desea una Navidad hermosa. ✦"},
     "12-31":{id:"ano-nuevo",clase:"af-ano",icono:'<svg class="ico-fino" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(-9 9 12)"><path d="M6.5 3.5h5l-.5 5.2a2.5 2.5 0 0 1-4 0Z"/><path d="M9 11.2V19M6.2 19.8h5.6"/></g><g transform="rotate(9 15 12)"><path d="M12.5 3.5h5l-.5 5.2a2.5 2.5 0 0 1-4 0Z"/><path d="M15 11.2V19M12.2 19.8h5.6"/></g><path d="M12 2.2l.6 1.6 1.6.6-1.6.6L12 6.6l-.6-1.6-1.6-.6 1.6-.6Z"/></svg>',titulo:"¡Feliz Año Nuevo!",texto:"Esta noche brindamos por todo lo que viene: salud, amor y sueños cumplidos. Gracias por estar en "+app+". ✦"},
-    "01-01":{id:"ano-nuevo",clase:"af-ano",icono:'<svg class="ico-fino" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(-9 9 12)"><path d="M6.5 3.5h5l-.5 5.2a2.5 2.5 0 0 1-4 0Z"/><path d="M9 11.2V19M6.2 19.8h5.6"/></g><g transform="rotate(9 15 12)"><path d="M12.5 3.5h5l-.5 5.2a2.5 2.5 0 0 1-4 0Z"/><path d="M15 11.2V19M12.2 19.8h5.6"/></g><path d="M12 2.2l.6 1.6 1.6.6-1.6.6L12 6.6l-.6-1.6-1.6-.6 1.6-.6Z"/></svg>',titulo:"¡Feliz Año Nuevo!",texto:"Un año nuevo para florecer a tu manera. "+app+" te acompaña desde el primer día. ✦"}
+    "01-01":{id:"ano-nuevo",clase:"af-ano",imagen:(hoy.getFullYear()===2027?"tarjeta-2027-appia.png":null),icono:'<svg class="ico-fino" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g transform="rotate(-9 9 12)"><path d="M6.5 3.5h5l-.5 5.2a2.5 2.5 0 0 1-4 0Z"/><path d="M9 11.2V19M6.2 19.8h5.6"/></g><g transform="rotate(9 15 12)"><path d="M12.5 3.5h5l-.5 5.2a2.5 2.5 0 0 1-4 0Z"/><path d="M15 11.2V19M12.2 19.8h5.6"/></g><path d="M12 2.2l.6 1.6 1.6.6-1.6.6L12 6.6l-.6-1.6-1.6-.6 1.6-.6Z"/></svg>',titulo:"¡Feliz Año Nuevo!",texto:"Un año nuevo para florecer a tu manera. "+app+" te acompaña desde el primer día. ✦"}
   };
   var f=fiestas[md]; if(!f) return;
   var clave="appia-festividad-cerrada-"+hoy.getFullYear()+"-"+md+"-"+f.id;
   try{ if(localStorage.getItem(clave)==="1") return; }catch(e){}
+  var claveVista=clave+"-vista";
+  try{ if(f.imagen&&localStorage.getItem(claveVista)==="1") return; }catch(e){}
   function mostrar(){
     if(document.getElementById("appiaFestividad")) return;
     var caja=document.createElement("section");
-    caja.id="appiaFestividad"; caja.className=f.clase; caja.setAttribute("role","status");
-    caja.innerHTML='<button type="button" class="af-cerrar" aria-label="Cerrar felicitación">×</button><span class="af-icono" aria-hidden="true">'+f.icono+'</span><p class="af-titulo"></p><p class="af-texto"></p>';
+    caja.id="appiaFestividad"; caja.className=f.clase+(f.imagen?" af-con-tarjeta":""); caja.setAttribute("role","status");
+    caja.innerHTML=f.imagen?'<button type="button" class="af-cerrar" aria-label="Cerrar felicitación">×</button><div class="af-fuegos" aria-hidden="true"></div><img class="af-tarjeta-img" src="'+f.imagen+'" alt="Feliz 2027. Tu vida, tus reglas. AppIA"><p class="af-titulo"></p><p class="af-texto"></p>':'<button type="button" class="af-cerrar" aria-label="Cerrar felicitación">×</button><span class="af-icono" aria-hidden="true">'+f.icono+'</span><p class="af-titulo"></p><p class="af-texto"></p>';
     caja.querySelector(".af-titulo").textContent=f.titulo;
     caja.querySelector(".af-texto").textContent=f.texto;
+    if(f.imagen){
+      try{localStorage.setItem(claveVista,"1");}catch(e){}
+      var fuegos=caja.querySelector(".af-fuegos");
+      var reducido=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if(fuegos&&!reducido){
+        var centros=[[22,28],[50,18],[78,30]],colores=["#ffd166","#ff8fab","#a7e8bd","#fff3b0","#f4a261"];
+        for(var b=0;b<centros.length;b++)for(var i=0;i<22;i++){
+          var chispa=document.createElement("i"),ang=(Math.PI*2*i/22)+(b*.35),dist=58+((i*37+b*19)%86);
+          chispa.style.left=centros[b][0]+"%";chispa.style.top=centros[b][1]+"%";
+          chispa.style.setProperty("--x",Math.round(Math.cos(ang)*dist)+"px");
+          chispa.style.setProperty("--y",Math.round(Math.sin(ang)*dist)+"px");
+          chispa.style.setProperty("--c",colores[(i+b)%colores.length]);
+          chispa.style.setProperty("--d",(b*.55+(i%5)*.035)+"s");
+          fuegos.appendChild(chispa);
+        }
+      }
+    }
     caja.querySelector(".af-cerrar").addEventListener("click",function(){
       try{localStorage.setItem(clave,"1");}catch(e){}
       caja.remove();
