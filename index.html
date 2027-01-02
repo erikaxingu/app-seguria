@@ -1153,4 +1153,70 @@ document.getElementById('coloresBtn').addEventListener('click',()=>{marcar();dlg
 dlg.querySelectorAll('.tema-op').forEach(b=>b.addEventListener('click',()=>{if(window.__seguriaTema)window.__seguriaTema(b.dataset.tema);else{document.documentElement.dataset.tema=b.dataset.tema;try{localStorage.setItem(K,b.dataset.tema)}catch(e){}}marcar()}));
 document.getElementById('coloresCerrar').addEventListener('click',()=>dlg.close());const dn=document.getElementById('diaNocheBtn');const pintarDN=()=>{const noche=actual()==='bosque';dn.textContent=noche?'Día':'Noche';dn.setAttribute('aria-label',noche?'Cambiar a modo día':'Cambiar a modo noche');dn.setAttribute('aria-pressed',noche)};dn.addEventListener('click',()=>{const t=actual()==='bosque'?'pistacho':'bosque';if(window.__seguriaTema)window.__seguriaTema(t);else{document.documentElement.dataset.tema=t;try{localStorage.setItem(K,t)}catch(e){}}pintarDN();marcar()});new MutationObserver(pintarDN).observe(document.documentElement,{attributes:true,attributeFilter:['data-tema']});pintarDN();})();
 </script>
+
+<!-- APPIA-INVITE v1 -->
+<style>
+#appiaInvite{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:80;max-width:520px;margin:0 auto;background:#fffef6;color:#0A3323;border:1px solid #10566655;border-radius:22px;padding:16px 16px 14px;box-shadow:0 18px 44px rgba(0,0,0,.28);font-family:inherit;animation:appiaInviteUp .45s ease}
+@keyframes appiaInviteUp{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+#appiaInvite .ai-row{display:flex;gap:12px;align-items:center}
+#appiaInvite img{width:52px;height:52px;object-fit:contain;flex:0 0 52px}
+#appiaInvite h3{margin:0;font-size:17px;line-height:1.25}
+#appiaInvite p{margin:4px 0 0;font-size:13.5px;line-height:1.45;opacity:.88}
+#appiaInvite .ai-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+#appiaInvite button{border:0;border-radius:999px;padding:11px 15px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}
+#appiaInvite .ai-main{background:#105666;color:#ffffff}
+#appiaInvite .ai-ghost{background:transparent;color:#0A3323;border:1px solid #10566688}
+#appiaInvite .ai-later{background:transparent;color:#0A3323;opacity:.75;font-weight:600}
+#appiaInvite .ai-steps{display:none;margin-top:11px;font-size:13.5px;line-height:1.55;background:#10566618;border:1px solid #10566644;border-radius:14px;padding:10px 12px}
+#appiaInvite .ai-ok{font-size:13px;font-weight:700;color:#105666}
+</style>
+<script>
+(function(){
+var APP="SegurIA",SLUG="seguria",PUSH=false;
+var KEY='appia_invite_'+SLUG;
+var hoy=new Date().toISOString().slice(0,10);
+var st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+function guardar(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+var instalada=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+if(instalada)return;
+if(st.cerrado===hoy)return;
+var notifOk=('Notification' in window&&Notification.permission==='granted')||st.notif;
+if(notifOk&&st.instalada)return;
+var promptInstalar=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();promptInstalar=e;});
+window.addEventListener('appinstalled',function(){st.instalada=1;guardar();var b=document.getElementById('appiaInvite');if(b)b.remove();});
+function mostrar(){
+ if(document.getElementById('appiaInvite'))return;
+ var d=document.createElement('div');d.id='appiaInvite';d.setAttribute('role','dialog');d.setAttribute('aria-label','Activar notificaciones e instalar '+APP);
+ d.innerHTML='<div class="ai-row"><img src="logo-seguria.png" alt=""><div><h3>'+APP+' en tu pantalla de inicio</h3><p>Deja listo el permiso para tus avisos de pólizas y cobranza en esta app. Instálala para abrirla como app, sin buscarla en el navegador.</p></div></div>'
+ +'<div class="ai-btns">'
+ +(notifOk?'<span class="ai-ok">Notificaciones activadas</span>':'<button type="button" class="ai-main" id="aiNotif">Activar notificaciones</button>')
+ +'<button type="button" class="ai-ghost" id="aiInstall">Instalar app</button>'
+ +'<button type="button" class="ai-later" id="aiLater">Ahora no</button></div>'
+ +'<div class="ai-steps" id="aiSteps"></div>';
+ document.body.appendChild(d);
+ var steps=d.querySelector('#aiSteps');
+ function cerrarHoy(){st.cerrado=hoy;guardar();d.remove();}
+ d.querySelector('#aiLater').onclick=cerrarHoy;
+ var bn=d.querySelector('#aiNotif');
+ if(bn)bn.onclick=function(){
+   if(!('Notification' in window)){steps.style.display='block';steps.textContent='Este navegador no permite notificaciones. Instala la app en tu pantalla de inicio para abrirla fácil.';return;}
+   Notification.requestPermission().then(function(p){
+     if(p==='granted'){st.notif=1;guardar();bn.outerHTML='<span class="ai-ok">Notificaciones activadas</span>';
+       steps.style.display='block';steps.textContent=PUSH?'Listo. Si la app te pide confirmar dentro de Mis notificaciones, hazlo una vez para recibir avisos con la app cerrada.':'Listo, permiso activado. En esta app los avisos se muestran al abrirla.';}
+     else{steps.style.display='block';steps.textContent='Quedó bloqueado en el navegador. Puedes activarlo después en los ajustes del sitio.';}
+   }).catch(function(){steps.style.display='block';steps.textContent='No se pudo pedir el permiso aquí. Instala la app y actívalo desde ahí.';});
+ };
+ d.querySelector('#aiInstall').onclick=function(){
+   if(promptInstalar){promptInstalar.prompt();promptInstalar.userChoice.then(function(c){if(c&&c.outcome==='accepted'){st.instalada=1;guardar();d.remove();}promptInstalar=null;});return;}
+   var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+   steps.style.display='block';
+   steps.innerHTML=ios?'En iPhone: toca <b>Compartir</b> en Safari y luego <b>Añadir a pantalla de inicio</b>.':'En tu navegador abre el menú y toca <b>Instalar app</b> o <b>Añadir a pantalla de inicio</b>.';
+ };
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){setTimeout(mostrar,1200)});
+else setTimeout(mostrar,1200);
+})();
+</script>
+<!-- /APPIA-INVITE -->
 </body></html>
